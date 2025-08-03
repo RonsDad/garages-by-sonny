@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --sunny-yellow: #FFD700;
+    --sky-blue: #87CEEB;
+    --sunset-orange: #FF6B35;
+    --charcoal: #333333;
+    --light-gray: #F5F5F5;
+    --fresh-green: #4CAF50;
+  }
+
+
+  body {
+    @apply bg-white text-charcoal;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold text-charcoal;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-sunny-yellow text-charcoal font-semibold px-6 py-3 rounded-lg shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply bg-sky-blue text-white font-semibold px-6 py-3 rounded-lg shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200;
+  }
+
+  .btn-emergency {
+    @apply bg-sunset-orange text-white font-semibold px-6 py-3 rounded-lg shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 animate-pulse-slow;
+  }
+
+  .container-width {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-12 md:py-16 lg:py-20;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 p-6;
+  }
+
+  .gradient-sunny {
+    @apply bg-gradient-to-br from-sunny-yellow via-yellow-300 to-sunset-orange;
+  }
+
+  .gradient-sky {
+    @apply bg-gradient-to-br from-sky-blue via-blue-300 to-blue-400;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-sunrise {
+    animation: sunrise 10s ease-in-out infinite;
+  }
+
+  @keyframes sunrise {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+}
